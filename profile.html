@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+  <!-- Coding by CodingLab | www.codinglabweb.com -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='logo.jpg') }}" type="image/x-icon">
+    
+    <!----======== CSS ======== -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+    
+    <!----===== Boxicons CSS ===== -->
+    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <nav class="sidebar close">
+    <header>
+      <div class="image-text">
+        <span class="image">
+          <!-- Optional logo -->
+        </span>
+        <div class="text logo-text">
+          <span class="name">Cyberbullying</span>
+          <span class="profession">Detection</span>
+        </div>
+      </div>
+      <i class='bx bx-chevron-right toggle'></i>
+    </header>
+
+    <div class="menu-bar">
+      <div class="menu">
+        <li class="search-box">
+          <i class='bx bx-search icon'></i>
+          <input type="text" placeholder="Search...">
+        </li>
+        <ul class="menu-links">
+          <li class="nav-link">
+            <a href="{{ url_for('dashboard') }}">
+              <i class='bx bx-home-alt icon'></i>
+              <span class="text nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-link">
+            <a href="#">
+              <i class='bx bx-bell icon'></i>
+              <span class="text nav-text">Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bottom-content">
+        <li>
+          <a href="{{ url_for('logout') }}">
+            <i class='bx bx-log-out icon'></i>
+            <span class="text nav-text">Logout</span>
+          </a>
+        </li>
+        <li class="mode">
+          <div class="sun-moon">
+            <i class='bx bx-moon icon moon'></i>
+            <i class='bx bx-sun icon sun'></i>
+          </div>
+          <span class="mode-text text">Dark mode</span>
+          <div class="toggle-switch">
+            <span class="switch"></span>
+          </div>
+        </li>
+      </div>
+    </div>
+  </nav>
+
+  <section class="home">
+    <div class="text">PROFILE</div>
+    <div class="body">
+      <div class="profile-container">
+        <div class="profile-card">
+          <img src="{{ url_for('static', filename='avatar.jpg') }}" alt="User Avatar" class="avatar" />
+          <h2 class="h2">{{ username }}</h2>
+          <p>{{ email }}</p>
+
+          <div class="status-section">
+            <label for="status">Status:</label>
+            <p id="status-text">"Fighting cyberbullying one word at a time."</p>
+            <button onclick="editStatus()" class="editbutton">Edit</button>
+          </div>
+
+          <div class="stats">
+            <h3>Detection Stats</h3>
+            <ul>
+              <li>Reports Analyzed: <span id="reports">23</span></li>
+              <li>Detections: <span id="detections">5</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const body = document.querySelector('body'),
+          sidebar = body.querySelector('nav'),
+          toggle = body.querySelector(".toggle"),
+          searchBtn = body.querySelector(".search-box"),
+          modeSwitch = body.querySelector(".toggle-switch"),
+          modeText = body.querySelector(".mode-text");
+
+    toggle.addEventListener("click", () => {
+      sidebar.classList.toggle("close");
+    });
+
+    searchBtn.addEventListener("click", () => {
+      sidebar.classList.remove("close");
+    });
+
+    modeSwitch.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      modeText.innerText = body.classList.contains("dark") ? "Light mode" : "Dark mode";
+    });
+
+    function editStatus() {
+      const statusText = document.getElementById("status-text");
+      const newStatus = prompt("Enter your new status:", statusText.textContent);
+      if (newStatus) {
+        statusText.textContent = `"${newStatus}"`;
+      }
+    }
+  </script>
+</body>
+</html>

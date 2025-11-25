@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="icon" href="{{ url_for('static', filename='logo.jpg') }}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='registerpage.css') }}">
+    <!-- <style> -->
+        <!-- *{
+            font-family: "Poppins", sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            /* background: url('login1.jpg') no-repeat center center fixed; */
+            /* background-size: cover; */
+        }
+        .back{
+            /* border: 1px solid black; */
+            height: 100vh;
+            width: 50%;
+            background: url('regiterpage.jpg')center;
+            background-size: cover;
+
+        }
+
+        /* Login Container */
+        .login {
+            width: 50%;
+            background-color: rgba(255, 255, 255, 0);
+            color: rgb(83, 78, 78);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            /* border: 1px solid black; */
+            /* width: 400px; */
+            /* background-size: cover; */
+            /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); */
+            /* background: rgba(0, 0, 0, 0.7) url('login1.jpg') no-repeat center; */
+            /* border-radius: 20px; */
+        }
+        
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 40px;
+            /* backdrop-filter: brightness(40%); */
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            /* text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.7); */
+        }
+
+        label {
+            font-size: 12px;
+            text-transform: uppercase;
+           color: rgb(0, 0, 0);
+        }
+        
+        input {
+            background: rgba(255, 255, 255, 0.2);
+            border:1px solid rgba(8, 8, 8,0.4);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: rgb(0, 0, 0);
+            font-size: 14px;
+            outline: none;
+            transition: background 0.3s ease;
+        }
+        input:active{
+            border:1px solid rgba(8, 8, 8,0.8);
+
+        }
+        
+        input:focus {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Button Styles */
+        button {
+            background: rgb(84, 77, 184);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        
+        button:hover {
+            background: rgb(136, 123, 255);
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(1);
+        } */
+    </style> -->
+
+</head>
+<body>
+    <div class="back"></div>
+    <div class="login">
+        <form action="/register" method="POST">
+            <h1>Create Your Account</h1>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="Enter your e-mail" name="email" required>
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username"  name="username" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" name="password" required>
+            <label for="c-password">Confirm-Password</label>
+            <input type="password" id="c-password" placeholder="Enter password again" name="cpassword" required>
+            <button type="submit">Register</button>
+           <p>I already have an account? <a href="{{ url_for('signin') }}" target="_blank">Sign In</a></p>
+
+        </form>
+        <!-- <form action="/register" method="POST">
+  <h2>Register</h2>
+  <label>Email:</label>
+  <input type="email" name="email" required><br><br>
+  <label>Username:</label>
+  <input type="text" name="username" required><br><br>
+  <label>Password:</label>
+  <input type="password" name="password" required><br><br>
+  <label>Confirm Password:</label>
+  <input type="password" name="cpassword" required><br><br>
+  <button type="submit">Register</button>
+  <p>I already have an account?<a href="SignIn.html" target="_blank">Sign In</a></p>
+            
+</form> -->
+
+
+    </div>
+</body>
+</html>

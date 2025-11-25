@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bad Word Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Bad Word Detection Stats</h2>
+    <canvas id="badWordChart" width="600" height="400"></canvas>
+    <script>
+        const ctx = document.getElementById('badWordChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels|tojson }},
+                datasets: [{
+                    label: 'Bad Words Detected',
+                    data: {{ values|tojson }},
+                    backgroundColor: '#695CFE'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
